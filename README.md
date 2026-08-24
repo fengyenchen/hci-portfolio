@@ -1,15 +1,18 @@
 # HCI Portfolio
 
-人機互動與 Creative Technology 作品集。網站以「把數位邏輯，做成可以摸得到的互動」為主軸，呈現從使用者研究、問題定義，到介面、硬體與實體回饋整合的跨域能力。
+馮妍禎的人機互動與 Creative Technology 作品集。網站以「把數位邏輯，做成可以摸得到的互動」為主軸，收錄實體互動、軟硬整合、Web、生成式 AI、3D Web 與 Creative Coding 專案。
+
+首頁只呈現各類型的精選作品；`/work` 提供完整作品列表，每件作品都有獨立個案頁。
 
 ## 技術架構
 
 - React 19
 - Next.js 16（App Router）
 - Tailwind CSS 4
-- Vercel 零設定部署
+- TypeScript
+- Vercel 部署
 
-所有版面與響應式設計都直接使用 Tailwind utilities；`app/globals.css` 僅保留 Tailwind 匯入與全站顏色變數。
+網站不需要資料庫。作品卡片資料集中在 `app/data/projects.ts`，作品內頁則各自放在 `app/work/`。所有版面與響應式設計都使用 Tailwind utilities；`app/globals.css` 僅保留 Tailwind 匯入、全站顏色變數與必要的全域動畫。
 
 ## 資料夾結構
 
@@ -27,14 +30,9 @@ hci-portfolio/
 │  ├─ work/
 │  │  ├─ page.tsx                    # 依類型分類的完整作品列表
 │  │  ├─ _template/page.example.tsx  # 新作品頁範本
-│  │  ├─ nooka/page.tsx               # OpenHCI 個案頁
-│  │  ├─ make-ntu/page.tsx            # MakeNTU 個案頁
-│  │  ├─ soul-atelier/page.tsx        # 3D Web 與 AI 個案頁
-│  │  ├─ pixel-art-generator/page.tsx # 線上創作工具個案頁
-│  │  ├─ r3f-practice/page.tsx        # 3D Web 實驗個案頁
-│  │  ├─ co-canvas/page.tsx           # AI 協作思考工具個案頁
-│  │  └─ creative-coding/page.tsx      # 生成藝術與程式創作合集
-│  ├─ data/projects.ts         # 首頁與作品列表的集中資料
+│  │  └─ .../page.tsx                 # 各作品的獨立個案頁
+│  ├─ data/
+│  │  └─ projects.ts          # 作品卡片、分類與精選狀態
 │  ├─ globals.css             # Tailwind 匯入與全站顏色變數
 │  ├─ layout.tsx              # 全站語系、SEO 與社群預覽設定
 │  └─ page.tsx                # 首頁
@@ -62,6 +60,21 @@ npm run dev
 npm run build
 ```
 
+其他檢查：
+
+```bash
+npm run lint
+```
+
+## 部署
+
+專案使用標準 Next.js 設定，不需要 `vercel.json`。Vercel 連接 GitHub repository 後，推送到 production branch 即可自動建置與部署。
+
+- Framework Preset：Next.js
+- Install Command：`npm install`
+- Build Command：`npm run build`
+- Output Directory：使用 Vercel 預設值
+
 ## 作品頁元件預覽
 
 啟動本機開發伺服器後，開啟：
@@ -70,7 +83,7 @@ npm run build
 
 這個頁面不會出現在網站導覽，並設定為 `noindex`。它仍是一個可直接輸入網址開啟的路由，因此用途是內部預覽，不是密碼保護頁面。
 
-預覽頁包含以下可重用區塊：
+預覽頁用來查看主要作品頁區塊；目前可重用區塊包括：
 
 - `CaseStudyShell`：導覽列、所有作品連結與頁尾
 - `CaseHero`：標題、摘要、三欄資訊與外部連結
@@ -79,14 +92,38 @@ npm run build
 - `PrincipleGrid`：三欄設計原則
 - `ProcessSection`：三欄或四欄流程
 - `NumberedList`、`DefinitionList`、`ToolList`
-- `MediaGallery`、`FlowSteps`、`ProjectDeck`
+- `MediaGallery`：一般圖片與說明
+- `ArtworkGrid`：可連到外部作品的正方形作品網格
+- `FlowSteps`、`ProjectDeck`
+
+## 封面圖片規格
+
+- 實體互動作品：橫式 `3:2`
+- Web、AI 與 Creative Coding：`1.91:1`
+- 作品內頁圖片：保留原圖比例，不強制裁切
+
+封面放在 `public/assets/`，並由作品資料的 `image` 與 `imageAlt` 指定。列表卡片會在固定比例的外框內使用 `object-cover`，因此重要內容應避免貼近圖片邊緣。
 
 ## 新增作品
 
 1. 複製 `app/work/_template/page.example.tsx`。
 2. 建立 `app/work/作品網址/page.tsx`，把範本內容貼入。
-3. 填寫頁面上方的 metadata，以及各元件的文字、圖片、連結與陣列資料。
-4. 把圖片放進 `public/assets/`，並在 `CaseCover` 或 `MediaGallery` 填入路徑。
+3. 填寫頁面的 `metadata`、`CaseHero` 與需要的內容區塊。
+4. 把圖片放進 `public/assets/`，並在 `CaseCover`、`MediaGallery` 或 `ArtworkGrid` 填入路徑與替代文字。
 5. 在 `app/data/projects.ts` 加入作品卡片資料；首頁與完整作品列表會共用這份資料。
+6. 依作品類型設定 `category`：實體互動使用 `physical`，Web、AI 或 Creative Coding 使用 `web`。
+7. 設定 `featured: true` 才會出現在首頁；設為 `false` 仍會保留在 `/work` 完整列表。
 
-作品頁不需要新增自訂 CSS；區塊的 responsive layout、線條、padding 與 primary 色彩都由 `CaseStudyBlocks.tsx` 統一管理。
+作品卡片欄位：
+
+| 欄位 | 用途 |
+| --- | --- |
+| `index` | 作品排序編號 |
+| `title`、`kind`、`description` | 卡片標題、類型與簡介 |
+| `metaLabel`、`meta` | 角色或工具摘要 |
+| `image`、`imageAlt` | 封面路徑與替代文字 |
+| `href` | 作品內頁路由 |
+| `category` | `physical` 或 `web` |
+| `featured` | 是否顯示於首頁精選區 |
+
+作品頁通常不需要新增自訂 CSS；區塊的 responsive layout、線條、padding 與 primary 色彩都由 `CaseStudyBlocks.tsx` 統一管理。
