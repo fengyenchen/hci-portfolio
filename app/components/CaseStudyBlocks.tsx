@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { CaseHeader, CaseSection, NextProject, PrincipleGrid, eyebrow, wrap } from "./CaseElements";
 import { SiteFooter } from "./SiteFooter";
@@ -7,6 +8,7 @@ export type CaseLink = { label: string; href: string; primary?: boolean };
 export type CaseMeta = { label: string; value: string };
 export type GridItem = { title: string; text: string };
 export type GalleryItem = { src: string; alt: string; caption: string; wide?: boolean };
+export type ArtworkItem = GalleryItem & { href?: string };
 
 export { CaseSection, PrincipleGrid };
 
@@ -48,6 +50,17 @@ export function ToolList({ tools }: { tools: string[] }) {
 
 export function MediaGallery({ items }: { items: GalleryItem[] }) {
   return <section className={`${wrap} grid gap-7 py-20 md:grid-cols-2 md:py-28`}>{items.map((item) => <figure className={`m-0 ${item.wide ? "md:col-span-2" : ""}`} key={item.src}><img className="h-auto w-full bg-white" src={item.src} alt={item.alt} /><figcaption className="mt-3 text-xs text-(--muted)">{item.caption}</figcaption></figure>)}</section>;
+}
+
+export function ArtworkGrid({ items }: { items: ArtworkItem[] }) {
+  return <section className={`${wrap} grid gap-x-5 gap-y-10 py-20 sm:grid-cols-2 md:py-28 lg:grid-cols-3`} aria-label="精選作品">
+    {items.map((item) => {
+      const content = <><div className="relative aspect-square overflow-hidden bg-(--soft)"><Image className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025] group-focus-visible:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none" src={item.src} alt={item.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" /></div><figcaption className="mt-3 flex items-start justify-between gap-4 border-t border-(--line) pt-3 text-xs leading-5 text-(--muted)"><span>{item.caption}</span>{item.href && <span className="shrink-0 text-(--ink) transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none" aria-hidden="true">↗</span>}</figcaption></>;
+      return item.href
+        ? <a className="group outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)" href={item.href} target="_blank" rel="noreferrer" key={item.src}><figure className="m-0">{content}</figure></a>
+        : <figure className="group m-0" key={item.src}>{content}</figure>;
+    })}
+  </section>;
 }
 
 export function FlowSteps({ items }: { items: GridItem[] }) {

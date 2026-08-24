@@ -32,7 +32,8 @@ hci-portfolio/
 │  │  ├─ soul-atelier/page.tsx        # 3D Web 與 AI 個案頁
 │  │  ├─ pixel-art-generator/page.tsx # 線上創作工具個案頁
 │  │  ├─ r3f-practice/page.tsx        # 3D Web 實驗個案頁
-│  │  └─ co-canvas/page.tsx           # AI 協作思考工具個案頁
+│  │  ├─ co-canvas/page.tsx           # AI 協作思考工具個案頁
+│  │  └─ creative-coding/page.tsx      # 生成藝術與程式創作合集
 │  ├─ data/projects.ts         # 首頁與作品列表的集中資料
 │  ├─ globals.css             # Tailwind 匯入與全站顏色變數
 │  ├─ layout.tsx              # 全站語系、SEO 與社群預覽設定
@@ -86,6 +87,6 @@ npm run build
 2. 建立 `app/work/作品網址/page.tsx`，把範本內容貼入。
 3. 填寫頁面上方的 metadata，以及各元件的文字、圖片、連結與陣列資料。
 4. 把圖片放進 `public/assets/`，並在 `CaseCover` 或 `MediaGallery` 填入路徑。
-5. 在首頁 `app/page.tsx` 的 `projects` 陣列加入作品卡片資料。
+5. 在 `app/data/projects.ts` 加入作品卡片資料；首頁與完整作品列表會共用這份資料。
 
 作品頁不需要新增自訂 CSS；區塊的 responsive layout、線條、padding 與 primary 色彩都由 `CaseStudyBlocks.tsx` 統一管理。

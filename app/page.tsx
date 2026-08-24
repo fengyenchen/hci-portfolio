@@ -42,7 +42,7 @@ export default function Home() {
         <div aria-label="精選作品">
           <div className="mb-10 flex items-end justify-between gap-6 border-b border-(--line) pb-4">
             <div><p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-(--primary)">Physical Interaction</p><h3 className="mt-2 text-[clamp(25px,3vw,40px)] font-medium tracking-[-0.045em]">實體互動與軟硬整合</h3></div>
-            <Link className="shrink-0 text-xs font-extrabold transition-colors duration-300 hover:text-(--primary) focus-visible:text-(--primary)" href="/work#physical">查看全部 2 件 ↗</Link>
+            <Link className="shrink-0 text-xs font-extrabold transition-colors duration-300 hover:text-(--primary) focus-visible:text-(--primary)" href="/work#physical">查看全部 {physicalProjects.length} 件 ↗</Link>
           </div>
           <div className="grid grid-cols-1 gap-x-8 gap-y-20 md:grid-cols-2">
             {physicalProjects.filter((project) => project.featured).map((project) => <PhysicalProjectCard key={project.index} project={project} />)}
@@ -50,7 +50,7 @@ export default function Home() {
 
           <div className="mb-10 mt-28 flex items-end justify-between gap-6 border-b border-(--line) pb-4 md:mt-36">
             <div><p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-(--primary)">Web &amp; AI</p><h3 className="mt-2 text-[clamp(25px,3vw,40px)] font-medium tracking-[-0.045em]">數位產品、生成式 AI 與 Creative Coding</h3></div>
-            <Link className="shrink-0 text-xs font-extrabold transition-colors duration-300 hover:text-(--primary) focus-visible:text-(--primary)" href="/work#web">查看全部 4 件 ↗</Link>
+            <Link className="shrink-0 text-xs font-extrabold transition-colors duration-300 hover:text-(--primary) focus-visible:text-(--primary)" href="/work#web">查看全部 {webProjects.length} 件 ↗</Link>
           </div>
           <div className="grid grid-cols-1 gap-x-8 gap-y-20 md:grid-cols-2">
             {webProjects.filter((project) => project.featured).map((project) => <WebProjectCard key={project.index} project={project} />)}

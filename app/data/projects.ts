@@ -21,6 +21,19 @@ export const projects: Project[] = [
   { index: "04", title: "Pixel Art Generator", kind: "Creative Tool · Web", description: "支援像素化、手繪編輯、專案儲存與 PNG 匯出的線上創作工具。", metaLabel: "Tools", meta: "React · Canvas · TypeScript", image: "/assets/pixel-art-generator.png", imageAlt: "Pixel Art Generator 專案封面", href: "/work/pixel-art-generator", category: "web", featured: false },
   { index: "05", title: "R3F Practice", kind: "3D Web · Experiment", description: "將自製 3D 模型帶進瀏覽器，探索物件、鏡頭與互動的關係。", metaLabel: "Tools", meta: "R3F · Three.js · 3D Modeling", image: "/assets/r3f-practice.png", imageAlt: "R3F Practice 專案封面", href: "/work/r3f-practice", category: "web", featured: false },
   { index: "06", title: "Co-Canvas", kind: "AI Collaboration · Visual Thinking", description: "把 AI 對話轉化成可選擇、編輯與連結的視覺節點，讓思考脈絡留在畫布上。", metaLabel: "Tools", meta: "React · FastAPI · Gemini · Neon", image: "/assets/co-canvas.png", imageAlt: "Co-Canvas AI 對話與視覺化節點畫布", href: "/work/co-canvas", category: "web", featured: true },
+  {
+    index: "07",
+    title: "Creative Coding Sketchbook",
+    kind: "Creative Coding · Generative Art",
+    description: "以規則、隨機性與影像處理持續探索圖樣、流動與數位敘事的生成式創作合集。",
+    metaLabel: "Tools",
+    meta: "p5.js · JavaScript · OpenProcessing",
+    image: "/assets/creative-coding-sketchbook.png",
+    imageAlt: "Creative Coding Sketchbook 生成藝術作品合集",
+    href: "/work/creative-coding",
+    category: "web",
+    featured: false,
+  },
 ];
 
 export const physicalProjects = projects.filter((project) => project.category === "physical");
