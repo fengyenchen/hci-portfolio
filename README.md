@@ -29,7 +29,8 @@ hci-portfolio/
 │  │  ├─ make-ntu/page.tsx            # MakeNTU 個案頁
 │  │  ├─ soul-atelier/page.tsx        # 3D Web 與 AI 個案頁
 │  │  ├─ pixel-art-generator/page.tsx # 線上創作工具個案頁
-│  │  └─ r3f-practice/page.tsx        # 3D Web 實驗個案頁
+│  │  ├─ r3f-practice/page.tsx        # 3D Web 實驗個案頁
+│  │  └─ co-canvas/page.tsx           # AI 協作思考工具個案頁
 │  ├─ globals.css             # Tailwind 匯入與全站顏色變數
 │  ├─ layout.tsx              # 全站語系、SEO 與社群預覽設定
 │  └─ page.tsx                # 首頁
