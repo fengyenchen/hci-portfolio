@@ -1,15 +1,8 @@
 import Link from "next/link";
+import { PhysicalProjectCard, WebProjectCard } from "./components/ProjectCard";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
-
-const projects = [
-  { index: "01", title: "Nooka", kind: "OpenHCI '26 · Physical Interaction", description: "讓使用者在固定座位上，重新掌握專注、休息與被打擾的邊界。", metaLabel: "My role", meta: "硬體實作 · 燈光控制 · 手機端控制", image: "/assets/nooka-product.JPG", imageAlt: "Nooka 桌上型互動隔板的產品情境", href: "/work/nooka" },
-  { index: "02", title: "多模組化救災探勘載具", kind: "MakeNTU 2026 · IoT System", description: "讓救災人員在不進入高風險區域的情況下，感知環境並操作任務模組。", metaLabel: "My role", meta: "IoT 監控 · 車體與模組電控 · 結構設計", image: "/assets/make-ntu.jpg", imageAlt: "多模組化救災探勘載具專案", href: "/work/make-ntu" },
-  { index: "03", title: "Soul Atelier", kind: "Web APP · AI Interaction", description: "融合 3D 互動視覺與生成式 AI 的人格探索體驗。", metaLabel: "Tools", meta: "React · R3F · Gemini", image: "/assets/soul-atelier.png", imageAlt: "Soul Atelier 專案封面", href: "/work/soul-atelier" },
-  { index: "04", title: "Pixel Art Generator", kind: "Creative Tool · Web", description: "支援像素化、手繪編輯、專案儲存與 PNG 匯出的線上創作工具。", metaLabel: "Tools", meta: "React · Canvas · TypeScript", image: "/assets/pixel-art-generator.png", imageAlt: "Pixel Art Generator 專案封面", href: "/work/pixel-art-generator" },
-  { index: "05", title: "R3F Practice", kind: "3D Web · Experiment", description: "將自製 3D 模型帶進瀏覽器，探索物件、鏡頭與互動的關係。", metaLabel: "Tools", meta: "R3F · Three.js · 3D Modeling", image: "/assets/r3f-practice.png", imageAlt: "R3F Practice 專案封面", href: "/work/r3f-practice" },
-  { index: "06", title: "Co-Canvas", kind: "AI Collaboration · Visual Thinking", description: "把 AI 對話轉化成可選擇、編輯與連結的視覺節點，讓思考脈絡留在畫布上。", metaLabel: "Tools", meta: "React · FastAPI · Gemini · Neon", image: "/assets/co-canvas.png", imageAlt: "Co-Canvas AI 對話與視覺化節點畫布", href: "/work/co-canvas" },
-];
+import { physicalProjects, webProjects } from "./data/projects";
 
 const wrap = "mx-auto w-full max-w-310 px-4 md:px-8";
 
@@ -46,24 +39,22 @@ export default function Home() {
           <h2 className="m-0 text-[clamp(36px,5.5vw,76px)] font-medium leading-[1.05] tracking-[-0.055em]">從問題定義到真實回饋。</h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-20 md:grid-cols-2" aria-label="精選作品">
-          {projects.map((project) => (
-            <Link key={project.index} href={project.href} className="group flex flex-col border-t border-(--ink) pt-3.5 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)">
-              <div className="relative aspect-3/2 overflow-hidden bg-(--soft)">
-                <img className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-visible:scale-105 group-active:scale-105 motion-reduce:transform-none motion-reduce:transition-none" src={project.image} alt={project.imageAlt} />
-                <span className="absolute left-3.5 top-3.5 grid size-10.5 place-items-center bg-white text-[11px] font-extrabold">{project.index}</span>
-              </div>
-              <div className="flex flex-1 flex-col pt-5">
-                <p className="mb-4 text-[10px] font-extrabold uppercase tracking-[0.13em] text-(--primary)">{project.kind}</p>
-                <h3 className="mb-4 text-[clamp(32px,3.4vw,50px)] font-semibold leading-[1.04] tracking-[-0.055em]">{project.title}</h3>
-                <p className="mb-8 text-[15px] leading-[1.7] text-(--muted)">{project.description}</p>
-                <div className="mt-auto flex items-end justify-between gap-6 border-t border-(--line) pt-3.5 transition-colors duration-300 group-hover:border-(--primary) group-focus-visible:border-(--primary) group-active:border-(--primary)">
-                  <div><span className="text-[9px] font-extrabold uppercase tracking-[0.12em] text-(--primary)">{project.metaLabel}</span><p className="mt-1.5 text-xs">{project.meta}</p></div>
-                  <b className="text-xl transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none" aria-hidden="true">↗</b>
-                </div>
-              </div>
-            </Link>
-          ))}
+        <div aria-label="精選作品">
+          <div className="mb-10 flex items-end justify-between gap-6 border-b border-(--line) pb-4">
+            <div><p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-(--primary)">Physical Interaction</p><h3 className="mt-2 text-[clamp(25px,3vw,40px)] font-medium tracking-[-0.045em]">實體互動與軟硬整合</h3></div>
+            <Link className="shrink-0 text-xs font-extrabold transition-colors duration-300 hover:text-(--primary) focus-visible:text-(--primary)" href="/work#physical">查看全部 2 件 ↗</Link>
+          </div>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-20 md:grid-cols-2">
+            {physicalProjects.filter((project) => project.featured).map((project) => <PhysicalProjectCard key={project.index} project={project} />)}
+          </div>
+
+          <div className="mb-10 mt-28 flex items-end justify-between gap-6 border-b border-(--line) pb-4 md:mt-36">
+            <div><p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-(--primary)">Web &amp; AI</p><h3 className="mt-2 text-[clamp(25px,3vw,40px)] font-medium tracking-[-0.045em]">數位產品、生成式 AI 與 Creative Coding</h3></div>
+            <Link className="shrink-0 text-xs font-extrabold transition-colors duration-300 hover:text-(--primary) focus-visible:text-(--primary)" href="/work#web">查看全部 4 件 ↗</Link>
+          </div>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-20 md:grid-cols-2">
+            {webProjects.filter((project) => project.featured).map((project) => <WebProjectCard key={project.index} project={project} />)}
+          </div>
         </div>
       </section>
 

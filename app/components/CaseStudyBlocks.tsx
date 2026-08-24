@@ -11,7 +11,7 @@ export type GalleryItem = { src: string; alt: string; caption: string; wide?: bo
 export { CaseSection, PrincipleGrid };
 
 export function CaseStudyShell({ children }: { children: ReactNode }) {
-  return <main><SiteHeader /><article>{children}<NextProject label="繼續瀏覽" href="/#work" title="所有作品" /></article><SiteFooter /></main>;
+  return <main><SiteHeader /><article>{children}<NextProject label="繼續瀏覽" href="/work" title="所有作品" /></article><SiteFooter /></main>;
 }
 
 export function CaseHero({ label, title, subtitle, meta, links = [], compact = false }: { label: string; title: ReactNode; subtitle: string; meta: CaseMeta[]; links?: CaseLink[]; compact?: boolean }) {

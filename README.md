@@ -19,11 +19,13 @@ hci-portfolio/
 │  ├─ components/
 │  │  ├─ CaseElements.tsx     # 作品頁基礎排版元件
 │  │  ├─ CaseStudyBlocks.tsx  # 可填資料的作品頁區塊
+│  │  ├─ ProjectCard.tsx      # 首頁與作品列表的共用卡片
 │  │  ├─ SiteHeader.tsx       # 共用導覽列
 │  │  └─ SiteFooter.tsx       # 共用頁尾
 │  ├─ component-preview/
 │  │  └─ page.tsx             # 內部元件預覽頁（noindex）
 │  ├─ work/
+│  │  ├─ page.tsx                    # 依類型分類的完整作品列表
 │  │  ├─ _template/page.example.tsx  # 新作品頁範本
 │  │  ├─ nooka/page.tsx               # OpenHCI 個案頁
 │  │  ├─ make-ntu/page.tsx            # MakeNTU 個案頁
@@ -31,6 +33,7 @@ hci-portfolio/
 │  │  ├─ pixel-art-generator/page.tsx # 線上創作工具個案頁
 │  │  ├─ r3f-practice/page.tsx        # 3D Web 實驗個案頁
 │  │  └─ co-canvas/page.tsx           # AI 協作思考工具個案頁
+│  ├─ data/projects.ts         # 首頁與作品列表的集中資料
 │  ├─ globals.css             # Tailwind 匯入與全站顏色變數
 │  ├─ layout.tsx              # 全站語系、SEO 與社群預覽設定
 │  └─ page.tsx                # 首頁

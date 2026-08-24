@@ -1,0 +1,27 @@
+export type ProjectCategory = "physical" | "web";
+
+export type Project = {
+  index: string;
+  title: string;
+  kind: string;
+  description: string;
+  metaLabel: string;
+  meta: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  category: ProjectCategory;
+  featured: boolean;
+};
+
+export const projects: Project[] = [
+  { index: "01", title: "Nooka", kind: "OpenHCI '26 · Physical Interaction", description: "讓使用者在固定座位上，重新掌握專注、休息與被打擾的邊界。", metaLabel: "My role", meta: "硬體實作 · 燈光控制 · 手機端控制", image: "/assets/nooka-product.JPG", imageAlt: "Nooka 桌上型互動隔板的產品情境", href: "/work/nooka", category: "physical", featured: true },
+  { index: "02", title: "多模組化救災探勘載具", kind: "MakeNTU 2026 · IoT System", description: "讓救災人員在不進入高風險區域的情況下，感知環境並操作任務模組。", metaLabel: "My role", meta: "IoT 監控 · 車體與模組電控 · 結構設計", image: "/assets/make-ntu.jpg", imageAlt: "多模組化救災探勘載具專案", href: "/work/make-ntu", category: "physical", featured: true },
+  { index: "03", title: "Soul Atelier", kind: "Web App · AI Interaction", description: "融合 3D 互動視覺與生成式 AI 的人格探索體驗。", metaLabel: "Tools", meta: "React · R3F · Gemini", image: "/assets/soul-atelier.png", imageAlt: "Soul Atelier 專案封面", href: "/work/soul-atelier", category: "web", featured: true },
+  { index: "04", title: "Pixel Art Generator", kind: "Creative Tool · Web", description: "支援像素化、手繪編輯、專案儲存與 PNG 匯出的線上創作工具。", metaLabel: "Tools", meta: "React · Canvas · TypeScript", image: "/assets/pixel-art-generator.png", imageAlt: "Pixel Art Generator 專案封面", href: "/work/pixel-art-generator", category: "web", featured: false },
+  { index: "05", title: "R3F Practice", kind: "3D Web · Experiment", description: "將自製 3D 模型帶進瀏覽器，探索物件、鏡頭與互動的關係。", metaLabel: "Tools", meta: "R3F · Three.js · 3D Modeling", image: "/assets/r3f-practice.png", imageAlt: "R3F Practice 專案封面", href: "/work/r3f-practice", category: "web", featured: false },
+  { index: "06", title: "Co-Canvas", kind: "AI Collaboration · Visual Thinking", description: "把 AI 對話轉化成可選擇、編輯與連結的視覺節點，讓思考脈絡留在畫布上。", metaLabel: "Tools", meta: "React · FastAPI · Gemini · Neon", image: "/assets/co-canvas.png", imageAlt: "Co-Canvas AI 對話與視覺化節點畫布", href: "/work/co-canvas", category: "web", featured: true },
+];
+
+export const physicalProjects = projects.filter((project) => project.category === "physical");
+export const webProjects = projects.filter((project) => project.category === "web");

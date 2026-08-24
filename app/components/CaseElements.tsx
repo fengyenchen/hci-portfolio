@@ -7,7 +7,7 @@ export const eyebrow = "text-[10px] font-extrabold uppercase tracking-[0.14em] t
 export function CaseHeader({ label, title, subtitle, meta, children, compact = false }: { label: string; title: ReactNode; subtitle: string; meta?: { label: string; value: string }[]; children?: ReactNode; compact?: boolean }) {
   return (
     <header className={`${wrap} py-10 md:py-14`}>
-      <Link className="mb-12 inline-block text-[13px] font-bold transition-colors duration-300 ease-out hover:text-(--primary) focus-visible:text-(--primary) md:mb-14" href="/#work">← 所有作品</Link>
+      <Link className="mb-12 inline-block text-[13px] font-bold transition-colors duration-300 ease-out hover:text-(--primary) focus-visible:text-(--primary) md:mb-14" href="/work">← 所有作品</Link>
       <p className={eyebrow}>{label}</p>
       <h1 className={`my-7 font-semibold leading-[0.9] tracking-[-0.075em] ${compact ? "text-[clamp(55px,9vw,128px)]" : "text-[clamp(72px,13vw,186px)]"}`}>{title}</h1>
       <p className="my-8 max-w-212.5 text-[clamp(22px,3vw,40px)] leading-[1.35] tracking-[-0.035em] md:my-14">{subtitle}</p>
