@@ -12,7 +12,7 @@ export default function Home() {
       <SiteHeader />
 
       <section className={`${wrap} flex min-h-138 flex-col justify-between py-14 md:min-h-120 md:py-20`}>
-        <p className="m-0 text-[11px] font-extrabold tracking-[0.14em] text-(--primary)">HCI / CREATIVE TECHNOLOGY / TAIPEI</p>
+        <p className="m-0 text-[11px] font-extrabold tracking-[0.14em] text-(--primary)">HCI / CREATIVE TECHNOLOGY</p>
         <h1 className="my-10 max-w-295 text-[clamp(46px,7.2vw,104px)] font-semibold leading-[1.18] tracking-[-0.045em]">
           把數位邏輯，
           <span className="block text-(--primary)"><span className="inline-block">做成可以</span><span className="inline-block">摸得到的互動。</span></span>
