@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { CaseCover, CaseHero, CaseSection, CaseStudyShell, DefinitionList, FlowSteps, MediaGallery, NumberedList, PrincipleGrid, ProcessSection, ProjectDeck, ToolList } from "../components/CaseStudyBlocks";
+import nookaDeckImage from "@/public/assets/nooka-deck.jpg";
+import nookaProductImage from "@/public/assets/nooka-product.jpg";
+import nookaPrototypeImage from "@/public/assets/nooka-prototype.png";
+import nookaDemoImage from "@/public/assets/nooka-demo.png";
+import nookaAppImage from "@/public/assets/nooka-app.png";
 
 export const metadata: Metadata = {
   title: "作品頁元件預覽",
@@ -21,7 +26,7 @@ function PreviewBlock({ name, children }: { name: string; children: ReactNode })
 export default function ComponentPreviewPage() {
   return <CaseStudyShell>
     <PreviewBlock name="CaseStudyShell">
-      <div className="p-6 md:p-10"><p className="text-[11px] font-extrabold tracking-[0.14em] text-(--primary)">PAGE SHELL</p><h1 className="mt-4 text-[clamp(38px,6vw,72px)] font-semibold tracking-[-0.055em]">這一整頁使用 CaseStudyShell</h1><p className="mt-5 max-w-180 leading-7 text-(--muted)">它會自動加入網站導覽、底部「所有作品」連結與共用頁尾。</p></div>
+      <div className="p-6 md:p-10"><p className="text-[11px] font-extrabold tracking-[0.14em] text-(--primary)">PAGE SHELL</p><h1 className="mt-4 text-[clamp(38px,6vw,72px)] font-semibold tracking-[-0.035em]">這一整頁使用 CaseStudyShell</h1><p className="mt-5 max-w-180 leading-7 text-(--muted)">它會自動加入網站導覽、底部「所有作品」連結與共用頁尾。</p></div>
     </PreviewBlock>
 
     <PreviewBlock name="CaseHero">
@@ -36,7 +41,7 @@ export default function ComponentPreviewPage() {
     </PreviewBlock>
 
     <PreviewBlock name="CaseCover">
-      <CaseCover src="/assets/nooka-product.JPG" alt="作品封面元件預覽" caption="保留原圖比例，可選擇填寫圖說。" />
+      <CaseCover src={nookaProductImage} alt="作品封面元件預覽" caption="保留原圖比例，可選擇填寫圖說。" />
     </PreviewBlock>
 
     <PreviewBlock name="CaseSection">
@@ -69,9 +74,9 @@ export default function ComponentPreviewPage() {
 
     <PreviewBlock name="MediaGallery">
       <MediaGallery items={[
-        { src: "/assets/nooka-prototype.png", alt: "寬版圖片範例", caption: "wide 設為 true 時跨兩欄。", wide: true },
-        { src: "/assets/nooka-demo.png", alt: "圖片範例一", caption: "一般圖片會在桌機版並排。" },
-        { src: "/assets/nooka-app.png", alt: "圖片範例二", caption: "每張圖片都可填寫替代文字與圖說。" },
+        { src: nookaPrototypeImage, alt: "寬版圖片範例", caption: "wide 設為 true 時跨兩欄。", wide: true },
+        { src: nookaDemoImage, alt: "圖片範例一", caption: "一般圖片會在桌機版並排。" },
+        { src: nookaAppImage, alt: "圖片範例二", caption: "每張圖片都可填寫替代文字與圖說。" },
       ]} />
     </PreviewBlock>
 
@@ -80,7 +85,7 @@ export default function ComponentPreviewPage() {
     </PreviewBlock>
 
     <PreviewBlock name="ProjectDeck">
-      <ProjectDeck index="04 / PROJECT DECK" src="/assets/nooka.pdf" title="PDF 簡報元件預覽" />
+      <ProjectDeck index="04 / PROJECT DECK" src="/assets/nooka.pdf" poster={nookaDeckImage} size="7 MB" title="PDF 簡報元件預覽" />
     </PreviewBlock>
   </CaseStudyShell>;
 }

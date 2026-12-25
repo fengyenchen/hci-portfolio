@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CaseCover, CaseHero, CaseSection, CaseStudyShell, NumberedList, ProcessSection, ToolList } from "../../components/CaseStudyBlocks";
+import coverImage from "@/public/assets/your-cover.jpg";
 
 export const metadata: Metadata = {
   title: "作品名稱",
@@ -17,7 +18,7 @@ export default function NewProjectPage() {
       { label: "查看 GitHub", href: "https://github.com/" },
     ]} />
 
-    <CaseCover src="/assets/your-cover.jpg" alt="作品封面描述" />
+    <CaseCover href="/work/your-project" src={coverImage} alt="作品封面描述" />
 
     <CaseSection index="01 / OVERVIEW" title="章節標題">
       <p>填寫作品背景、問題與主要概念。</p>

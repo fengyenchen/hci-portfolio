@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
 import { ArtworkGrid, CaseHero, CaseSection, CaseStudyShell, MediaGallery, ProcessSection, ToolList } from "../../components/CaseStudyBlocks";
+import creativeStaticEchoesImage from "@/public/assets/creative-static-echoes.jpg";
+import creativeSystemFailureImage from "@/public/assets/creative-system-failure.jpg";
+import creativeSlicesMidnightImage from "@/public/assets/creative-slices-midnight.jpg";
+import creativeBecomingImage from "@/public/assets/creative-becoming.jpg";
+import creativeLifeImage from "@/public/assets/creative-life.jpg";
+import creativeRippleImage from "@/public/assets/creative-ripple.jpg";
+import creativeCodingOpenprocessingImage from "@/public/assets/creative-coding-openprocessing.png";
+import creativeCodingStudiesImage from "@/public/assets/creative-coding-studies.png";
 
 export const metadata: Metadata = {
   title: "Creative Coding Sketchbook",
@@ -7,12 +15,12 @@ export const metadata: Metadata = {
 };
 
 const selectedWorks = [
-  { src: "/assets/creative-static-echoes.jpg", alt: "Static Echoes 靜態迴聲", caption: "Static Echoes 靜態迴聲 · 幾何圖樣與視覺干涉", href: "https://openprocessing.org/sketch/2858540" },
-  { src: "/assets/creative-system-failure.jpg", alt: "SYSTEM FAILURE 系統故障：成功", caption: "SYSTEM_FAILURE · 錯誤美學與資訊層疊", href: "https://openprocessing.org/sketch/2860071" },
-  { src: "/assets/creative-slices-midnight.jpg", alt: "Slices of Midnight 午夜的切片", caption: "Slices of Midnight · 城市結構與夜間資料感", href: "https://openprocessing.org/sketch/2853824" },
-  { src: "/assets/creative-becoming.jpg", alt: "Becoming 流變", caption: "Becoming 流變 · 流場與方向性的累積", href: "https://openprocessing.org/sketch/2848595" },
-  { src: "/assets/creative-life.jpg", alt: "Life 生命", caption: "Life 生命 · 遞迴生長與自然結構", href: "https://openprocessing.org/sketch/2782260" },
-  { src: "/assets/creative-ripple.jpg", alt: "Ripple 漣漪", caption: "Ripple 漣漪 · 波紋、旋轉與時間變化", href: "https://openprocessing.org/sketch/2737712" },
+  { src: creativeStaticEchoesImage, alt: "Static Echoes 靜態迴聲", caption: "Static Echoes 靜態迴聲 · 幾何圖樣與視覺干涉", href: "https://openprocessing.org/sketch/2858540" },
+  { src: creativeSystemFailureImage, alt: "SYSTEM FAILURE 系統故障：成功", caption: "SYSTEM_FAILURE · 錯誤美學與資訊層疊", href: "https://openprocessing.org/sketch/2860071" },
+  { src: creativeSlicesMidnightImage, alt: "Slices of Midnight 午夜的切片", caption: "Slices of Midnight · 城市結構與夜間資料感", href: "https://openprocessing.org/sketch/2853824" },
+  { src: creativeBecomingImage, alt: "Becoming 流變", caption: "Becoming 流變 · 流場與方向性的累積", href: "https://openprocessing.org/sketch/2848595" },
+  { src: creativeLifeImage, alt: "Life 生命", caption: "Life 生命 · 遞迴生長與自然結構", href: "https://openprocessing.org/sketch/2782260" },
+  { src: creativeRippleImage, alt: "Ripple 漣漪", caption: "Ripple 漣漪 · 波紋、旋轉與時間變化", href: "https://openprocessing.org/sketch/2737712" },
 ];
 
 export default function CreativeCodingPage() {
@@ -44,8 +52,8 @@ export default function CreativeCodingPage() {
     </CaseSection>
 
     <MediaGallery items={[
-      { src: "/assets/creative-coding-openprocessing.png", alt: "OpenProcessing 生成藝術作品縮圖整理", caption: "持續更新的 OpenProcessing sketches：圖樣、流場、城市、生命與錯誤美學。", wide: true },
-      { src: "/assets/creative-coding-studies.png", alt: "自畫像與 Vera Molnár 程式藝術研究", caption: "自畫像影像處理與 Vera Molnár 視覺規則研究。", wide: true },
+      { src: creativeCodingOpenprocessingImage, alt: "OpenProcessing 生成藝術作品縮圖整理", caption: "持續更新的 OpenProcessing sketches：圖樣、流場、城市、生命與錯誤美學。", wide: true },
+      { src: creativeCodingStudiesImage, alt: "自畫像與 Vera Molnár 程式藝術研究", caption: "自畫像影像處理與 Vera Molnár 視覺規則研究。", wide: true },
     ]} />
   </CaseStudyShell>;
 }

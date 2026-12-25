@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
 import { CaseCover, CaseHero, CaseSection, CaseStudyShell, FlowSteps, MediaGallery, NumberedList, PrincipleGrid, ProcessSection, ProjectDeck, ToolList } from "../../components/CaseStudyBlocks";
+import mazeImage from "@/public/assets/maze.jpg";
+import mazeDetectingImage from "@/public/assets/maze-detecting.png";
+import mazeRaisingImage from "@/public/assets/maze-raising.png";
+import mazeBreadboardImage from "@/public/assets/maze-breadboard.png";
+import mazeDriverImage from "@/public/assets/maze-driver.png";
+import mazeWebImage from "@/public/assets/maze-web.jpg";
+import mazePlayImage from "@/public/assets/maze-play.jpg";
+import mazeCoilImage from "@/public/assets/maze-coil.jpg";
+import mazeCircuitImage from "@/public/assets/maze-circuit.jpg";
+import mazeWiringImage from "@/public/assets/maze-wiring.jpg";
+import mazeSensingImage from "@/public/assets/maze-sensing.jpg";
+import mazeDemoImage from "@/public/assets/maze-demo.jpg";
+import mazeDeckImage from "@/public/assets/maze-deck.jpg";
 
 export const metadata: Metadata = { title: "Maze", description: "牆會隨回合升降的 5×5 實體迷宮：以銅箔感測棋子位置、自製電磁鐵控制升降牆，並由瀏覽器執行遊戲規則。" };
 
@@ -17,7 +30,7 @@ export default function MazeCaseStudy() {
       { label: "開啟線上試玩版", href: "https://chilfox.github.io/maze/" },
     ]} />
 
-    <CaseCover src="/assets/maze.jpg" alt="組裝完成的 Maze 實體迷宮，棋子站在方塊上，旁邊的筆電顯示同步的遊戲畫面" />
+    <CaseCover href="/work/maze" src={mazeImage} alt="組裝完成的 Maze 實體迷宮，棋子站在方塊上，旁邊的筆電顯示同步的遊戲畫面" />
 
     <CaseSection index="01 / CONCEPT" title={<>讓迷宮回應你，<br />而不只是等你走完。</>}>
       <p>傳統迷宮是靜止的，一旦解開就失去挑戰。Maze 是 Making Devices 課程的三人期末專案，我們想做一座牆會在遊玩途中升降的實體迷宮，讓路徑隨著玩家移動而改變。</p>
@@ -42,12 +55,12 @@ export default function MazeCaseStudy() {
     </CaseSection>
 
     <MediaGallery items={[
-      { src: "/assets/maze-detecting.png", alt: "位置偵測原理圖：棋子底部的銅箔接通方塊上的兩片銅箔", caption: "位置偵測：棋子放上方塊後，底部的銅箔接通兩片銅箔，系統便偵測到這一格。", wide: true },
-      { src: "/assets/maze-raising.png", alt: "升降牆原理圖：線圈斷電時牆降下，通電時磁力互斥將牆推起", caption: "牆面升降：斷電時紙罩停在底座上，通電時線圈與磁鐵同極相斥，把牆推起。", wide: true },
-      { src: "/assets/maze-breadboard.png", alt: "Arduino Nano、74HC4067 多工器與 74HC595 的麵包板接線圖", caption: "控制板接線：以 74HC4067 讀取 16 塊方塊，以 74HC595 輸出升降訊號。" },
-      { src: "/assets/maze-driver.png", alt: "四路 MOSFET 線圈驅動電路的萬用板配置圖", caption: "線圈驅動板：四路 MOSFET 電路，各自控制一面升降牆。" },
-      { src: "/assets/maze-web.jpg", alt: "線上試玩版的 3D 木質棋盤，紅色方塊為升起的升降牆", caption: "團隊製作的線上試玩版，沒有實體迷宮也能體驗相同玩法。" },
-      { src: "/assets/maze-play.jpg", alt: "實體迷宮遊玩畫面，顯示剩餘回合與每面牆接下來的狀態", caption: "實體迷宮的網頁介面，顯示剩餘回合與每面牆接下來的狀態（圖為模擬模式）。" },
+      { src: mazeDetectingImage, alt: "位置偵測原理圖：棋子底部的銅箔接通方塊上的兩片銅箔", caption: "位置偵測：棋子放上方塊後，底部的銅箔接通兩片銅箔，系統便偵測到這一格。", wide: true },
+      { src: mazeRaisingImage, alt: "升降牆原理圖：線圈斷電時牆降下，通電時磁力互斥將牆推起", caption: "牆面升降：斷電時紙罩停在底座上，通電時線圈與磁鐵同極相斥，把牆推起。", wide: true },
+      { src: mazeBreadboardImage, alt: "Arduino Nano、74HC4067 多工器與 74HC595 的麵包板接線圖", caption: "控制板接線：以 74HC4067 讀取 16 塊方塊，以 74HC595 輸出升降訊號。" },
+      { src: mazeDriverImage, alt: "四路 MOSFET 線圈驅動電路的萬用板配置圖", caption: "線圈驅動板：四路 MOSFET 電路，各自控制一面升降牆。" },
+      { src: mazeWebImage, alt: "線上試玩版的 3D 木質棋盤，紅色方塊為升起的升降牆", caption: "團隊製作的線上試玩版，沒有實體迷宮也能體驗相同玩法。" },
+      { src: mazePlayImage, alt: "實體迷宮遊玩畫面，顯示剩餘回合與每面牆接下來的狀態", caption: "實體迷宮的網頁介面，顯示剩餘回合與每面牆接下來的狀態（圖為模擬模式）。" },
     ]} />
 
     <CaseSection index="03 / MY CONTRIBUTION" title={<>把棋子的一次落下，<br />接成牆的一次升降。</>}>
@@ -69,11 +82,11 @@ export default function MazeCaseStudy() {
     ]} />
 
     <MediaGallery items={[
-      { src: "/assets/maze-coil.jpg", alt: "桌上的自製電磁鐵、三用電表與紙製方塊原型", caption: "11/17：第一次測試自製電磁鐵，磁力太弱，需要改良線圈。" },
-      { src: "/assets/maze-circuit.jpg", alt: "裝有 Arduino Nano 的麵包板與數片焊接中的萬用板", caption: "12/07：以 Arduino Nano 與 74HC595 組裝控制電路。" },
-      { src: "/assets/maze-wiring.jpg", alt: "麵包板、驅動板與接線端子連接完成的電路", caption: "12/13：連接控制板、驅動板與電源分接端子。" },
-      { src: "/assets/maze-sensing.jpg", alt: "貼有銅箔的方塊排列在迷宮木框中", caption: "12/13：迷宮組裝後，以銅箔測試位置偵測。" },
-      { src: "/assets/maze-demo.jpg", alt: "期末展示現場的 Maze 實體迷宮、筆電與電源供應器", caption: "12/15：期末展示，實體迷宮與網頁介面同步運作。", wide: true },
+      { src: mazeCoilImage, alt: "桌上的自製電磁鐵、三用電表與紙製方塊原型", caption: "11/17：第一次測試自製電磁鐵，磁力太弱，需要改良線圈。" },
+      { src: mazeCircuitImage, alt: "裝有 Arduino Nano 的麵包板與數片焊接中的萬用板", caption: "12/07：以 Arduino Nano 與 74HC595 組裝控制電路。" },
+      { src: mazeWiringImage, alt: "麵包板、驅動板與接線端子連接完成的電路", caption: "12/13：連接控制板、驅動板與電源分接端子。" },
+      { src: mazeSensingImage, alt: "貼有銅箔的方塊排列在迷宮木框中", caption: "12/13：迷宮組裝後，以銅箔測試位置偵測。" },
+      { src: mazeDemoImage, alt: "期末展示現場的 Maze 實體迷宮、筆電與電源供應器", caption: "12/15：期末展示，實體迷宮與網頁介面同步運作。", wide: true },
     ]} />
 
     <CaseSection index="05 / REFLECTION" title={<>硬體會出錯，<br />系統要留有餘地。</>}>
@@ -81,6 +94,6 @@ export default function MazeCaseStudy() {
       <p>這個經驗讓我更重視軟硬體之間的分工：清楚的介面不只方便開發，也決定了原型遇到意外時，還能不能繼續被玩。</p>
     </CaseSection>
 
-    <ProjectDeck index="06 / PROJECT DECK" src="/assets/maze.pdf" title="Maze 期末專案簡報" />
+    <ProjectDeck index="06 / PROJECT DECK" src="/assets/maze.pdf" poster={mazeDeckImage} size="3 MB" title="Maze 期末專案簡報" />
   </CaseStudyShell>;
 }

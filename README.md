@@ -12,7 +12,7 @@
 - TypeScript
 - Vercel 部署
 
-網站不需要資料庫。作品卡片資料集中在 `app/data/projects.ts`，作品內頁則各自放在 `app/work/`。所有版面與響應式設計都使用 Tailwind utilities；`app/globals.css` 僅保留 Tailwind 匯入、全站顏色變數與必要的全域動畫。
+網站不需要資料庫。作品卡片資料集中在 `app/data/projects.ts`，作品內頁則各自放在 `app/work/`。所有版面與響應式設計都使用 Tailwind utilities；`app/globals.css` 僅保留 Tailwind 匯入、全站顏色與字體、捲動淡入及換頁動畫。
 
 ## 資料夾結構
 
@@ -22,7 +22,9 @@ hci-portfolio/
 │  ├─ components/
 │  │  ├─ CaseElements.tsx     # 作品頁基礎排版元件
 │  │  ├─ CaseStudyBlocks.tsx  # 可填資料的作品頁區塊
-│  │  ├─ ProjectCard.tsx      # 首頁與作品列表的共用卡片
+│  │  ├─ CoverTransition.tsx  # 卡片封面延伸成內頁封面的換頁動畫
+│  │  ├─ DeckViewer.tsx       # 按下後才載入 PDF 的簡報檢視器
+│  │  ├─ ProjectCard.tsx      # 首頁與作品列表的共用卡片與格線
 │  │  ├─ SiteHeader.tsx       # 共用導覽列
 │  │  └─ SiteFooter.tsx       # 共用頁尾
 │  ├─ component-preview/
@@ -102,14 +104,14 @@ npm run lint
 - Web、AI 與 Creative Coding：`1.91:1`
 - 作品內頁圖片：保留原圖比例，不強制裁切
 
-封面放在 `public/assets/`，並由作品資料的 `image` 與 `imageAlt` 指定。列表卡片會在固定比例的外框內使用 `object-cover`，因此重要內容應避免貼近圖片邊緣。
+封面放在 `public/assets/`，在 `projects.ts` 以 `import` 匯入後，由 `image` 與 `imageAlt` 指定。列表卡片會在固定比例的外框內使用 `object-cover`，因此重要內容應避免貼近圖片邊緣。
 
 ## 新增作品
 
 1. 複製 `app/work/_template/page.example.tsx`。
 2. 建立 `app/work/作品網址/page.tsx`，把範本內容貼入。
 3. 填寫頁面的 `metadata`、`CaseHero` 與需要的內容區塊。
-4. 把圖片放進 `public/assets/`，並在 `CaseCover`、`MediaGallery` 或 `ArtworkGrid` 填入路徑與替代文字。
+4. 把圖片放進 `public/assets/`（副檔名使用小寫），在頁面上方以 `import` 匯入，再填入 `CaseCover`、`MediaGallery` 或 `ArtworkGrid`。圖片會自動縮放、延後載入並先顯示模糊預覽。`CaseCover` 的 `href` 要與作品卡片相同，換頁動畫才會銜接；簡報則需另外提供封面圖給 `ProjectDeck` 的 `poster`。
 5. 在 `app/data/projects.ts` 加入作品卡片資料；首頁與完整作品列表會共用這份資料。
 6. 依作品類型設定 `category`：實體互動使用 `physical`，Web、AI 或 Creative Coding 使用 `web`。
 7. 設定 `featured: true` 才會出現在首頁；設為 `false` 仍會保留在 `/work` 完整列表。
@@ -121,7 +123,7 @@ npm run lint
 | `index` | 作品排序編號 |
 | `title`、`kind`、`description` | 卡片標題、類型與簡介 |
 | `metaLabel`、`meta` | 角色或工具摘要 |
-| `image`、`imageAlt` | 封面路徑與替代文字 |
+| `image`、`imageAlt` | 匯入的封面圖片與替代文字 |
 | `href` | 作品內頁路由 |
 | `category` | `physical` 或 `web` |
 | `featured` | 是否顯示於首頁精選區 |

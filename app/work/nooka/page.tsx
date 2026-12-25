@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { CaseCover, CaseHero, CaseSection, CaseStudyShell, FlowSteps, MediaGallery, PrincipleGrid, ProjectDeck } from "../../components/CaseStudyBlocks";
+import nookaDeckImage from "@/public/assets/nooka-deck.jpg";
+import nookaProductImage from "@/public/assets/nooka-product.jpg";
+import nookaPrototypeImage from "@/public/assets/nooka-prototype.png";
+import nookaDemoImage from "@/public/assets/nooka-demo.png";
+import nookaAppImage from "@/public/assets/nooka-app.png";
 
 export const metadata: Metadata = { title: "Nooka — OpenHCI '26", description: "桌上型互動隔板：透過硬體、燈光與手機控制，協助使用者在專注與恢復之間切換。" };
 
@@ -18,7 +23,7 @@ export default function NookaCaseStudy() {
       { label: "查看 GitHub", href: "https://github.com/fengyenchen/nooka" },
     ]} />
 
-    <CaseCover src="/assets/nooka-product.JPG" alt="Nooka 安裝於辦公桌上的產品情境" />
+    <CaseCover href="/work/nooka" src={nookaProductImage} alt="Nooka 安裝於辦公桌上的產品情境" />
 
     <CaseSection index="01 / WHY" title={<>休息不是缺少時間，<br />而是缺少安心切換的環境。</>}>
       <p>團隊訪談 7 位在固定座位工作的知識工作者，發現半開放辦公室裡的視覺、聲音與臨時詢問，會持續切斷專注；另一方面，使用者即使想短暫休息，也常因顧慮他人眼光而假裝忙碌。</p>
@@ -32,9 +37,9 @@ export default function NookaCaseStudy() {
     ]} />
 
     <MediaGallery items={[
-      { src: "/assets/nooka-prototype.png", alt: "Nooka 主板、側板與互動元件設計", caption: "硬體構成：可調式主板、吸音側板、燈光與舒壓互動。", wide: true },
-      { src: "/assets/nooka-demo.png", alt: "Nooka 原型產品展示", caption: "可拆裝的桌上型原型，支援不同工作情境。" },
-      { src: "/assets/nooka-app.png", alt: "Nooka 手機控制介面", caption: "手機端整合模式切換、休息提醒與狀態回顧。" },
+      { src: nookaPrototypeImage, alt: "Nooka 主板、側板與互動元件設計", caption: "硬體構成：可調式主板、吸音側板、燈光與舒壓互動。", wide: true },
+      { src: nookaDemoImage, alt: "Nooka 原型產品展示", caption: "可拆裝的桌上型原型，支援不同工作情境。" },
+      { src: nookaAppImage, alt: "Nooka 手機控制介面", caption: "手機端整合模式切換、休息提醒與狀態回顧。" },
     ]} />
 
     <CaseSection index="02 / MY CONTRIBUTION" title={<>把手機上的選擇，<br />變成桌面上看得見的燈光。</>}>
@@ -50,6 +55,6 @@ export default function NookaCaseStudy() {
       <p>這個專案讓我更確定，HCI 的價值不只在介面是否好看，而在抽象研究洞察能否被轉成一段真實、連續的互動。當手機操作、燈光回饋與辦公情境彼此吻合，使用者才真正感受到「我能掌控這個空間」。</p>
     </CaseSection>
 
-    <ProjectDeck index="04 / PROJECT DECK" src="/assets/nooka.pdf" title="Nooka OpenHCI 專案簡報" />
+    <ProjectDeck index="04 / PROJECT DECK" src="/assets/nooka.pdf" poster={nookaDeckImage} size="7 MB" title="Nooka OpenHCI 專案簡報" />
   </CaseStudyShell>;
 }

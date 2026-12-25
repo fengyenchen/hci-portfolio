@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-inter), "Segoe UI Symbol", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+
 :root {
   --ink: #171a18;
   --paper: #ffffff;
@@ -9,8 +13,87 @@
   --primary: #2f6b4f;
 }
 
+@layer base {
+  /* 為固定在頂端的導覽列預留空間，錨點才不會被蓋住 */
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--paper);
+  }
+}
+
 @keyframes ticker-left {
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* 進入畫面時淡入：由瀏覽器依捲動位置驅動，不需要 JavaScript。
+   不支援的瀏覽器會直接顯示內容。 */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+  }
+}
+
+/* 換頁：卡片封面延伸成作品頁封面，導覽列保持不動 */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.cover) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

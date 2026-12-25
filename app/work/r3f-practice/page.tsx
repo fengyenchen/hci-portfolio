@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CaseCover, CaseHero, CaseSection, CaseStudyShell, NumberedList, ProcessSection, ToolList } from "../../components/CaseStudyBlocks";
+import r3fPracticeImage from "@/public/assets/r3f-practice.png";
 
 export const metadata: Metadata = { title: "R3F Practice", description: "把自製 3D 模型帶進瀏覽器，練習用鏡頭、材質與互動建立空間敘事。" };
 
@@ -14,7 +15,7 @@ export default function R3fPracticePage() {
       { label: "查看 GitHub", href: "https://github.com/fengyenchen/R3F-practice" },
     ]} />
 
-    <CaseCover src="/assets/r3f-practice.png" alt="R3F Practice 3D 場景實驗" />
+    <CaseCover href="/work/r3f-practice" src={r3fPracticeImage} alt="R3F Practice 3D 場景實驗" />
 
     <CaseSection index="01 / EXPERIMENT" title={<>模型進入瀏覽器後，<br />才開始成為一段體驗。</>}>
       <p>這是一組以 React Three Fiber 製作的 3D Web 實驗。我將製作完成的模型放進網頁，測試場景配置、光線、鏡頭與使用者輸入如何共同影響物件被理解與探索的方式。</p>
