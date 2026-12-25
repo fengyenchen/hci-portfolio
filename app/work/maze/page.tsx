@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseCover, CaseHero, CaseSection, CaseStudyShell, FlowSteps, MediaGallery, NumberedList, PrincipleGrid, ProcessSection, ToolList } from "../../components/CaseStudyBlocks";
+import { CaseCover, CaseHero, CaseSection, CaseStudyShell, FlowSteps, MediaGallery, NumberedList, PrincipleGrid, ProcessSection, ProjectDeck, ToolList } from "../../components/CaseStudyBlocks";
 
 export const metadata: Metadata = { title: "Maze", description: "牆會隨回合升降的 5×5 實體迷宮：以銅箔感測棋子位置、自製電磁鐵控制升降牆，並由瀏覽器執行遊戲規則。" };
 
@@ -11,15 +11,17 @@ const meta = [
 
 export default function MazeCaseStudy() {
   return <CaseStudyShell>
-    <CaseHero label="Interactive Device Course / 3-person team" title="Maze" subtitle="牆會隨著你的每一步升起或降下。難的不是找到路，而是算出什麼時候能過。" meta={meta} links={[
+    <CaseHero label="Making Devices Final Project / 3-person team" title="Maze" subtitle="牆會隨著你的每一步升起或降下。難的不是找到路，而是算出什麼時候能過。" meta={meta} links={[
       { label: "觀看展示影片", href: "https://www.youtube.com/shorts/MvYGHHLdK58", primary: true },
+      { label: "查看專案簡報", href: "/assets/maze.pdf" },
       { label: "開啟線上試玩版", href: "https://chilfox.github.io/maze/" },
     ]} />
 
     <CaseCover src="/assets/maze.jpg" alt="組裝完成的 Maze 實體迷宮，棋子站在方塊上，旁邊的筆電顯示同步的遊戲畫面" />
 
     <CaseSection index="01 / CONCEPT" title={<>讓迷宮回應你，<br />而不只是等你走完。</>}>
-      <p>Maze 是互動裝置課程的三人期末專案。玩家用手移動棋子，每回合走一格，從起點走到終點。迷宮裡有四面可升降牆，會依照各自的規律升起或降下；踩上觸發格，還會讓相連的牆升降對調。</p>
+      <p>傳統迷宮是靜止的，一旦解開就失去挑戰。Maze 是 Making Devices 課程的三人期末專案，我們想做一座牆會在遊玩途中升降的實體迷宮，讓路徑隨著玩家移動而改變。</p>
+      <p>玩家用手移動棋子，每回合走到相鄰的一格，並在回合上限內抵達終點。四面可升降牆各有一套每四回合重複的升降規律；踩上觸發格，還會讓相連的牆升降對調。</p>
       <p>玩家每回合都必須移動，不能停在原地。想等一面牆降下，就得刻意繞路來消耗回合，因此時間本身也成為謎題的一部分。</p>
     </CaseSection>
 
@@ -40,7 +42,8 @@ export default function MazeCaseStudy() {
     </CaseSection>
 
     <MediaGallery items={[
-      { src: "/assets/maze-structure.png", alt: "Maze 實體構造側視圖，包含棋子、固定牆、升起與降下的升降牆及控制電路", caption: "實體構造示意：通電時線圈推起紙罩，斷電時紙罩落下，成為可以走的格子。", wide: true },
+      { src: "/assets/maze-detecting.png", alt: "位置偵測原理圖：棋子底部的銅箔接通方塊上的兩片銅箔", caption: "位置偵測：棋子放上方塊後，底部的銅箔接通兩片銅箔，系統便偵測到這一格。", wide: true },
+      { src: "/assets/maze-raising.png", alt: "升降牆原理圖：線圈斷電時牆降下，通電時磁力互斥將牆推起", caption: "牆面升降：斷電時紙罩停在底座上，通電時線圈與磁鐵同極相斥，把牆推起。", wide: true },
       { src: "/assets/maze-breadboard.png", alt: "Arduino Nano、74HC4067 多工器與 74HC595 的麵包板接線圖", caption: "控制板接線：以 74HC4067 讀取 16 塊方塊，以 74HC595 輸出升降訊號。" },
       { src: "/assets/maze-driver.png", alt: "四路 MOSFET 線圈驅動電路的萬用板配置圖", caption: "線圈驅動板：四路 MOSFET 電路，各自控制一面升降牆。" },
       { src: "/assets/maze-web.jpg", alt: "線上試玩版的 3D 木質棋盤，紅色方塊為升起的升降牆", caption: "團隊製作的線上試玩版，沒有實體迷宮也能體驗相同玩法。" },
@@ -77,5 +80,7 @@ export default function MazeCaseStudy() {
       <p>展示前一天，其中一面升降牆的線圈壞了。因為規則與關卡都在筆電上，團隊得以保留原本的硬體，把那面牆改成永遠降下，再重新產生一批適合的關卡。</p>
       <p>這個經驗讓我更重視軟硬體之間的分工：清楚的介面不只方便開發，也決定了原型遇到意外時，還能不能繼續被玩。</p>
     </CaseSection>
+
+    <ProjectDeck index="06 / PROJECT DECK" src="/assets/maze.pdf" title="Maze 期末專案簡報" />
   </CaseStudyShell>;
 }
