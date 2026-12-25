@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CaseCover, CaseHero, CaseSection, CaseStudyShell, DefinitionList, ProcessSection, ToolList } from "../../components/CaseStudyBlocks";
-import pixelArtGeneratorImage from "@/public/assets/pixel-art-generator.png";
+import pixelArtGeneratorImage from "@/public/assets/pixel-art-generator.jpg";
 
 export const metadata: Metadata = { title: "Pixel Art Generator", description: "從圖片轉換到逐格編輯，讓像素創作在同一個瀏覽器工作區完成。" };
 
@@ -15,7 +15,7 @@ export default function PixelArtGeneratorPage() {
       { label: "查看 GitHub", href: "https://github.com/fengyenchen/pixel-art-generator" },
     ]} />
 
-    <CaseCover href="/work/pixel-art-generator" src={pixelArtGeneratorImage} alt="Pixel Art Generator 編輯工作區" />
+    <CaseCover href="/work/pixel-art-generator" src={pixelArtGeneratorImage} alt="Pixel Art Generator 編輯器，畫布上是一顆像素蘋果" />
 
     <CaseSection index="01 / OVERVIEW" title={<>從一次轉換，<br />變成可持續編輯的工具。</>}>
       <p>這是一款支援圖片像素化、手繪編輯、專案儲存與 PNG 匯出的線上像素畫工具。重點不只在產生效果，而是把輸入、修改、保存與輸出整理成容易理解的完整創作流程。</p>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CaseCover, CaseHero, CaseSection, CaseStudyShell, NumberedList, ProcessSection, ToolList } from "../../components/CaseStudyBlocks";
-import coCanvasImage from "@/public/assets/co-canvas.png";
+import coCanvasImage from "@/public/assets/co-canvas.jpg";
 
 export const metadata: Metadata = {
   title: "Co-Canvas",
@@ -18,7 +18,7 @@ export default function CoCanvasPage() {
       { label: "查看 GitHub", href: "https://github.com/fengyenchen/co-canvas" },
     ]} />
 
-    <CaseCover href="/work/co-canvas" src={coCanvasImage} alt="Co-Canvas AI 對話與視覺化節點畫布封面" />
+    <CaseCover href="/work/co-canvas" src={coCanvasImage} alt="Co-Canvas 編輯畫面，左側是 AI 對話，右側是以連線串起的節點畫布" />
 
     <CaseSection index="01 / CONCEPT" title={<>讓生成內容離開對話框，<br />成為可以整理的思考素材。</>}>
       <p>Co-Canvas 是一套結合 AI 對話與視覺化節點畫布的人機協作系統。使用者可以選取畫布上的節點作為上下文，要求 AI 拆解、延伸、比較或整理內容，再決定哪些建議值得加入自己的思考結構。</p>

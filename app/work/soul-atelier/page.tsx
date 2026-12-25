@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CaseCover, CaseHero, CaseSection, CaseStudyShell, NumberedList, ProcessSection, ToolList } from "../../components/CaseStudyBlocks";
-import soulAtelierImage from "@/public/assets/soul-atelier.png";
+import soulAtelierImage from "@/public/assets/soul-atelier.jpg";
 
 export const metadata: Metadata = { title: "Soul Atelier", description: "以 3D 互動視覺與生成式 AI，重新想像人格測驗如何成為一段探索自我的旅程。" };
 
@@ -15,7 +15,7 @@ export default function SoulAtelierPage() {
       { label: "查看 GitHub", href: "https://github.com/fengyenchen/soul-atelier" },
     ]} />
 
-    <CaseCover href="/work/soul-atelier" src={soulAtelierImage} alt="Soul Atelier 3D 互動網站畫面" />
+    <CaseCover href="/work/soul-atelier" src={soulAtelierImage} alt="Soul Atelier 首頁，米白底色上的彩色 3D 皇冠與「探索你的靈魂」標題" />
 
     <CaseSection index="01 / CONCEPT" title={<>讓 AI 不只回答，<br />也參與自我探索。</>}>
       <p>Soul Atelier 是一個融合 3D 互動場景與 Gemini 2.5 AI 的人格測驗網站。專案把問答、視覺氛圍與回饋結果串成連續體驗，探索 AI 除了產出答案之外，如何參與敘事與自我理解。</p>
