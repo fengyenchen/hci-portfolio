@@ -34,6 +34,19 @@ export const projects: Project[] = [
     category: "web",
     featured: false,
   },
+  {
+    index: "08",
+    title: "Maze",
+    kind: "Course Project · Physical Interaction",
+    description: "牆會隨著每一步升起或降下的 5×5 實體迷宮，讓玩家用手移動棋子，推理每面牆什麼時候能通過。",
+    metaLabel: "My role",
+    meta: "電路接線 · Arduino 韌體",
+    image: "/assets/maze.jpg",
+    imageAlt: "組裝完成的 Maze 實體迷宮，棋子站在方塊上，旁邊的筆電顯示同步的遊戲畫面",
+    href: "/work/maze",
+    category: "physical",
+    featured: true,
+  },
 ];
 
 export const physicalProjects = projects.filter((project) => project.category === "physical");
